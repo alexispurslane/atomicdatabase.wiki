@@ -37,7 +37,7 @@ You can substitute any of the items in angle brackets with a variable, although 
 
 ## Entity IDs
 
-Entity IDs can contain spaces and special characters, so it is recommended to surround them with double quotes (`"`) to tell the NLP interpriter to not worry about what's inside of them. Thus, entity IDs follow the same rules as regular string values. 
+Entity IDs can contain spaces and special characters, so it is recommended to surround them with double quotes (`"`) to tell the NLP interpreter to not worry about what's inside of them. Thus, entity IDs follow the same rules as regular string values. 
 
 ## Attributes and Rules
 
