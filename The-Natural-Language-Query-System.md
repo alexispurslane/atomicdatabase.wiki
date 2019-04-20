@@ -32,11 +32,11 @@ At the moment (and this page will be updated as things change), there are four d
 
     `What's <attribute> is <value>`.
 
-Note that for variations of **SimpleQuery**, the result (either entity, attribute, or value) is bound to the variable `Result`. Alsoe note that contractions are supported anywhere they make sense, and stop words such as `a` and `the` are allowed anywhere, as well as words like `if` and `unless`; keep in mind also that what/who/when and other "WP" words are interchangeable. Over time, I plan to increase the depth and breadth of the forms recognized, and when I do this page will be updated.
+Note that for variations of **SimpleQuery**, the result (either entity, attribute, or value) is bound to the variable `Result`. Also, note that contractions are supported anywhere they make sense, and stop words such as `a` and `the` are allowed anywhere, as well as words like `if` and `unless`; keep in mind also that what/who/when and other "WP" words are interchangeable. Over time, I plan to increase the depth and breadth of the forms recognized, and when I do this page will be updated.
 
 ## A Note on NLP
 
-This might seem like I'm manually encoding the word orders, at which point I may as well split by spaces and choose the nth word. However, this really isn't true. All I really have to do is set the general outline of what the sentence has to look like, and a huge variety of word choices, contractions, word amounts, and so on, are condensed into the centeral pattern. It just so happens that the types of things Atomic Database natural language queries talk about don't allow a huge amount of word-choice, although that may change in the future as features from the S-Expression language migrate over.
+This might seem like I'm manually encoding the word orders, at which point I may as well split by spaces and choose the nth word. However, this really isn't true. All I really have to do is set the general outline of what the sentence has to look like, and a huge variety of word choices, contractions, word amounts, and so on, are condensed into the central pattern. It just so happens that the types of things Atomic Database natural language queries talk about don't allow a huge amount of word-choice, although that may change in the future as features from the S-Expression language migrate over.
 
 ## Variables
 
