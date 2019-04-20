@@ -20,6 +20,8 @@ At the moment (and this page will be updated as things change), there are four d
 
    `What is <entity>'s <attribute>`.
 
+  The value is bound to a variable named `Result`.
+
 Planned improvements include allowing a few alternate forms of **SimpleQuery** (`What's the <attribute> of <entity>` and `What's <entity>'s <attribute>`, as well as `Who has a(n) <attribute> of <value>`), and allowing various contractions and extra word orders for **Predicate** variants.
 
 ## Variables
@@ -33,7 +35,7 @@ Variables are denoted with a CamelCase or snake_case (preferably the former) wor
 |Known_result|known_Result|
 |Known_Result|Known-Result|
 
-You can substitute any of the items in angle brackets with a variable, although some substitutions may give less-than-useful results. Keep in mind that variables are bound once, and cannot be modified or reset, so if you use the variable after its been set to (unified) a value, its going to try to unify the new value with the old one. So make sure (if you're using the Query Box) to <kbd>Clear</kbd> the variable bindings (you should see the table of bindings dissapear when you do this) if you want to reuse a variable. Inside a rule, just don't use the same variable name if you want to give it a different value. Use an alternate one.
+You can substitute any of the items in angle brackets with a variable, although some substitutions may give less-than-useful results. Keep in mind that variables are bound once, and cannot be modified or reset, so if you use the variable after its been set to (unified) a value, it's going to try to unify the new value with the old one. So make sure (if you're using the Query Box) to <kbd>Clear</kbd> the variable bindings (you should see the table of bindings disappear when you do this) if you want to reuse a variable. Inside a rule, just don't use the same variable name if you want to give it a different value. Use an alternate one.
 
 ## Entity IDs
 
@@ -41,6 +43,54 @@ Entity IDs can contain spaces and special characters, so it is recommended to su
 
 ## Attributes and Rules
 
-Attributes cannot contain spaces, and it is recommended to use lowercase snake_case when naming them (all UI interfaces where you can create attributes try to automatically do this formatting for you, if you do it wrong). This helps the NLP parser to figure out what's going on, and also makes it so other parsers, such as the one for the S-Expression language (we'll get to that in another page), can figure out what's going on.
+Attributes cannot contain spaces, and it is recommended to use lowercase snake_case when naming them (all UI interfaces where you can create attributes try to automatically do this formatting for you if you do it wrong). This helps the NLP parser to figure out what's going on, and also makes it so other parsers, such as the one for the S-Expression language (we'll get to that in another page), can figure out what's going on.
 
-If Atomic Database can't find an attribute that satisfies what you're asking for (either can't find a name, or a value), it will try to find a rule that can satisfy these constraints. Unlike attributes, which can only take a total of two arguments (the entity, and the value (or output variable)), rules can take any number of arguments, in theory. **However, ML queries treat rules *exactly* like attributes, because due to the structure of human sentances (subject, verb, object) you can only easily pass in two arguments to anything. So, you can't use rules with more than 2 arguments in NL queries!**
+If Atomic Database can't find an attribute that satisfies what you're asking for (either can't find a name or a value), it will try to find a rule that can satisfy these constraints. Unlike attributes, which can only take a total of two arguments (the entity, and the value (or output variable)), rules can take any number of arguments, in theory. **However, ML queries treat rules *exactly* like attributes, because due to the structure of human sentences (subject, verb, object) you can only easily pass in two arguments to anything. So, you can't use rules with more than 2 arguments in NL queries!**
+
+## Conjugations
+
+Conjugations are supported in the natural query language, so `and` and `or` can join various requests and predicates. Parenthesis for grouping are also supported, and `then` is treated like `and` because semantically, it does the same thing. The system that does this converts it into a prefix notation setup, and its a pretty complicated algorithm. I would say try to avoid extremely complex queries with conjugations, it might lead to unexpected results.
+
+## Examples
+
+```
+What is "cool@gmail.com"'s name?
+```
+
+```
+Who is "cool@gmail.com"'s father?
+```
+
+```
+The father of "cool@gmail.com" is X.
+```
+
+```
+"cool@gmail.com"'s father is X
+```
+
+```
+X is the father of "cool@gmail.com"
+```
+
+An example rule (which could be run in the Query Box if `P` was unified with an entity ID):
+
+```
+If X is the father of P, X's father is Goal.
+```
+
+or
+
+```
+Who is the father of P?
+Result's father is Goal.
+```
+
+or
+
+```
+Who is the father of P?
+Goal is the father of Result.
+```
+
+And so on.
