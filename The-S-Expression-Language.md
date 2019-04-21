@@ -100,6 +100,6 @@ This example takes whatever entity `P` is set to, and sets O and X to the requis
 
 ## Rules
 
-![Rule Manager window layout](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/2019-04-21-083853_640x759_scrot.png)
+![Rule Manager window layout](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/Screenshots/2019-04-21-083853_640x759_scrot.png)
 
 Rules are defined in the "Rules Editor", which you can show from the `Window` menu of Atomic Database. There, you can click the new button to create a new rule, which you can name (the name will be automatically fixed of common mistakes). Each rule is a dropdown item, so if you click on it, it will toggle visibility of the rule's internals. There are 3 sections here. The first allows you to add or remove arguments and select the language you wish to write rules with. The second contains the textbox for your code in that rule, and a button labeled "Save Code". This button evaluates the text in the textbox, parsing it and turning it into an AST which is then stored to the database. **Your rules will not be valuable or accessible (or won't be updated if you are modifying a rule) until you click the "Save Code" button.**
