@@ -1,6 +1,8 @@
 # Natural Language Query System
 As part of the efforts of Atomic Database to create a user-friendly environment with a short learning curve, we have an NLP-based system for describing simple rules and queries. 
 
+![an example query](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/Screenshots/2019-04-21-084635_1576x320_scrot.png)
+
 ## Forms
 At the moment (and this page will be updated as things change), there are four different query formats. Keep in mind that there is a lot more leeway than the examples imply for how you phrase things, including using alternate forms or words or plurals, and adding extra words around them if necessary to make it clearer. This flexibility will be increased with time.
 
