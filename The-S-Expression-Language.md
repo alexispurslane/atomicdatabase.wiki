@@ -30,7 +30,7 @@ Just like the natural language query system has conjugations, so does SEL. It ha
 |---|---|---|
 |And|`(& ...)`|Evaluates the forms inside it (any number of them) sequentially. Carries over bindings made from one form to the next, and treats solving them as a unit (ie. it backtracks to solve all the constraints in the and conjugation, not just each constrains individually.|
 |Or|`(| ...)`|Evaluates the forms inside it (any number of them) in parallel (not actually at the same time, yet, but in theory). Bindings made in each form do not carry over to the next one, and they are each solved individually, with all valid answers from any of the form's output.|
-|Cond|`(? ...)`|Tries to solve each form individually, like `Or`, but stops at the first successful value each time. If you keep clicking next, it will still not go to the next branch afterward. Essentially works like a chain of `if's or Lisp's `cond`.|
+|Cond|`(? ...)`|Tries to solve each form individually, like `Or`, but stops at the first successful value each time. If you keep clicking next, it will still not go to the next branch afterward.[<sup>1</sup>](#1) Essentially works like a chain of `if's or Lisp's `cond`.|
 
 ## Bare Unification
 
@@ -103,3 +103,5 @@ This example takes whatever entity `P` is set to, and sets O and X to the requis
 ![Rule Manager window layout](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/Screenshots/2019-04-21-083853_640x759_scrot.png)
 
 Rules are defined in the "Rules Editor", which you can show from the `Window` menu of Atomic Database. There, you can click the new button to create a new rule, which you can name (the name will be automatically fixed of common mistakes). Each rule is a dropdown item, so if you click on it, it will toggle visibility of the rule's internals. There are 3 sections here. The first allows you to add or remove arguments and select the language you wish to write rules with. The second contains the textbox for your code in that rule, and a button labeled "Save Code". This button evaluates the text in the textbox, parsing it and turning it into an AST which is then stored to the database. **Your rules will not be valuable or accessible (or won't be updated if you are modifying a rule) until you click the "Save Code" button.**
+
+<a class="anchor" id="1">If you want to enable backtracking with `cond`, so that clicking next will give further values, try placing the variables you want to backtrack on *outside* of the branches. For instance, if I'm testing on the age of a person, if I put the binding of the person's age to a variable (say, `X`) *inside* a `cond` branch, it will only backtrack for the person *inside* that branch. If you put it outside, it will backtrack on the person *first* and then evaluate the `cond`.</a>
