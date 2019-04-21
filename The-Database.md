@@ -1,3 +1,6 @@
+![The pivoted database view](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/Screenshots/2019-04-21-084104_1306x496_scrot.png)
+![The raw database view](https://github.com/christopherdumas/atomicdatabase/blob/v2.0/Screenshots/2019-04-21-084120_797x985_scrot.png)
+
 Atomic Database's core is an **Entity Attribute Value** database. This is a database where every piece of knowledge is represented as a property on a specific entity. This is different than a relational database (the most common type of database in the industry at large), where knowledge is represented as a table, where each row has a specific unique identifier, and each column is a value for a specific property. An example of an EAV is:
 
 |Entity|Attribute|Value|
