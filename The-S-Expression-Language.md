@@ -11,7 +11,7 @@ Although Atomic Database's S-Expression Language (*SEL*) features S-Expressions 
 ```
 (See sidebar for information on how to read code examples, if you're confused).
 
-It is important to understand that the rule or attribute name must *always* be the second element in a form, since it does not make sense to call a rule or attribute without any method of output, nor any input variables to do calculations on-- this is because at the moment (and in all liklihood, in the future too) rules and attributes are "pure", they don't have side-effects. So, if the thing in second position isn't a valid attribute or rule name, Atomic Database will show you an error. Furthermore, it does not make sense to call an attribute without the respective entity and value (even if one or more of them are variables), so Atomic Database will show you an error if you do that. It is OK, however, to call a rule with just one argument, so Atomic Database will first check if the thing in second position is an attribute or a rule, if its an attribute, it will look for 2 total arguments, and if its a rule, one or more is just fine.
+It is important to understand that the rule or attribute name must *always* be the second element in a form, since it does not make sense to call a rule or attribute without any method of output, nor any input variables to do calculations on-- this is because at the moment (and in all likelihood, in the future too) rules and attributes are "pure", they don't have side-effects. So, if the thing in the second position isn't a valid attribute or rule name, Atomic Database will show you an error. Furthermore, it does not make sense to call an attribute without the respective entity and value (even if one or more of them are variables), so Atomic Database will show you an error if you do that. It is OK, however, to call a rule with just one argument, so Atomic Database will first check if the thing in the second position is an attribute or a rule, if its an attribute, it will look for 2 total arguments, and if its a rule, one or more is just fine.
 
 As an example, if `get_foo` is a rule (pretending it has whatever number of arguments we want in the examples below) and `name` is an attribute, here are some examples (by no means is the list of invalid, or valid, forms exhaustive):
 
@@ -28,9 +28,9 @@ Just like the natural language query system has conjugations, so does SEL. It ha
 
 |Name|Syntax Format|Behavior|
 |---|---|---|
-|And|`(& ...)`|Evaluates the forms inside it (any number of them) sequentially. Carries over bindings made from one form to the next, and treats solving them as a unit (ie. it backtracks to solve all the constraints in the and conjugation, not just each constrain individually.|
-|Or|`(| ...)`|Evaluates the forms inside it (any number of them) in parallel (not actually at the same time, yet, but in theory). Bindings made in each form do not carry over to the next one, and they are each solved individually, with all valid answers from any of the forms output.|
-|Cond|`(? ...)`|Tries to solve each form individually, like `Or`, but stops at the first successful value each time. If you keep clicking next, it will still not go to the next branch afterwards. Essentially works like a chain of `elif`s or Lisp's `cond`.|
+|And|`(& ...)`|Evaluates the forms inside it (any number of them) sequentially. Carries over bindings made from one form to the next, and treats solving them as a unit (ie. it backtracks to solve all the constraints in the and conjugation, not just each constrains individually.|
+|Or|`(| ...)`|Evaluates the forms inside it (any number of them) in parallel (not actually at the same time, yet, but in theory). Bindings made in each form do not carry over to the next one, and they are each solved individually, with all valid answers from any of the form's output.|
+|Cond|`(? ...)`|Tries to solve each form individually, like `Or`, but stops at the first successful value each time. If you keep clicking next, it will still not go to the next branch afterward. Essentially works like a chain of `if's or Lisp's `cond`.|
 
 ## Bare Unification
 
@@ -54,7 +54,7 @@ Use a string:
 And so on. It's not particularly powerful at the moment since SEL lacks lists, but it's useful for assignment.
 
 ## Numbers
-At the moment, all numbers are interprited as floating point numbers unless specifically input as integers from the GUI. All numbers inside SEL are considered floating point.
+At the moment, all numbers are interpreted as floating point numbers unless specifically input as integers from the GUI. All numbers inside SEL are considered the floating point.
 
 Expressions can be carried out on numbers (and variables with a number value) in SEL using the `expr` syntax:
 
@@ -63,13 +63,13 @@ Expressions can be carried out on numbers (and variables with a number value) in
 (unify (F) (expr O * 2 expr)) #--> sets F to 4.0
 ```
 
-Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmatic expressions, but any valid arithmatic expression in Python is valid in SEL `expr` syntax. Note that putting `print("foo")` and such things inside an `expr` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form, if you want to.
+Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `expr` syntax. Note that putting `print("foo")` and such things inside an `expr` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
 
-## Comparasons
+## Comparisons
 
-In SEL, if a rule fails it clears current bindings and triggers backtracking, if any can be done. A final failure result is seen as a `No result` in the GUI. This happens if, as an example, you pass in all three values to an attribute query and one of those values is wrong. If bindings are unchanged, that means a success, just that no new bindings had to be created. This happens when, for example, you supply all three values to an attribute query, and those values are correct. This is seen in the GUI as green text stating as much.
+In SEL, if a rule fails it clears current bindings and triggers backtracking if any can be done. A final failure result is seen as a `No result` in the GUI. This happens if, as an example, you pass in all three values to an attribute query and one of those values is wrong. If bindings are unchanged, that means success, just that no new bindings had to be created. This happens when, for example, you supply all three values to an attribute query, and those values are correct. This is seen in the GUI as green text stating as much.
 
-Comparasons in SEL act based on this method. So a comparason such as `(<= X 3)` will leave the current bindings unchanged if the comparason is true, or destroy the bindings (essentially returning `None` or `No`) and trigger backtracking (again, if possible). Supported comparason operaters are `<`, `>`, `<=`, and `>=`. Note that `==` is not supplied because this can be trivally achieved using backtracking. Also note that this is *not* a regular rule or predicate, and as such will not perform backtracking itself. Thus, if you pass in an unbound variable, it will *not* give you all the numbers that satisfy that comparason. This is a possible are for improvement for SEL.
+Comparisons in SEL act based on this method. So a comparison such as `(<= X 3)` will leave the current bindings unchanged if the comparison is true, or destroy the bindings (essentially returning `None` or `No`) and trigger backtracking (again, if possible). Supported comparison operators are `<`, `>`, `<=`, and `>=`. Note that `==` is not supplied because this can be trivially achieved using backtracking. Also note that this is *not* a regular rule or predicate, and as such will not perform backtracking itself. Thus, if you pass in an unbound variable, it will *not* give you all the numbers that satisfy that comparison. This is possible are for improvement for SEL.
 
 An example is:
 
@@ -96,8 +96,8 @@ Putting it all together, we can construct something like this:
    (unify (O) ("old")))
 ```
 
-This example takes whatever entity `P` is set to, and sets O and X to the requisite values. Note **at this time** that if you put this in the query box without specifying `P`, it will only show you the value of `P` that satisfies that first form. This is something I need to fix, but is acceptable behaviour for the moment, since it still does most of what you expect in basic functionality.
+This example takes whatever entity `P` is set to, and sets O and X to the requisite values. Note **at this time** that if you put this in the query box without specifying `P`, it will only show you the value of `P` that satisfies that first form. This is something I need to fix, but is acceptable behavior for the moment, since it still does most of what you expect in basic functionality.
 
 ## Rules
 
-Rules are defined in the "Rules Editor", which you can show from the `Window` menu of Atomic Database. There, you can click the new button to create a new rule, which you can name (the name will be automatically fixed of common mistakes). Each rule is a dropdown item, so if you click on it, it will toggle visibility of the rule's internals. There are 3 sections here. The first allows you to add or remove arguments and select the language you wish to write rules with. The second continas the textbox for your code in that rule, and a button labeled "Save Code". This button evaluates the text in the textbox, parsing it and turning it into an AST which is then stored to the database. **Your rules will not be evaluatable or accessable (or won't be updated if you are modifying a rule) until you click the "Save Code" button.**
+Rules are defined in the "Rules Editor", which you can show from the `Window` menu of Atomic Database. There, you can click the new button to create a new rule, which you can name (the name will be automatically fixed of common mistakes). Each rule is a dropdown item, so if you click on it, it will toggle visibility of the rule's internals. There are 3 sections here. The first allows you to add or remove arguments and select the language you wish to write rules with. The second contains the textbox for your code in that rule, and a button labeled "Save Code". This button evaluates the text in the textbox, parsing it and turning it into an AST which is then stored to the database. **Your rules will not be valuable or accessible (or won't be updated if you are modifying a rule) until you click the "Save Code" button.**
