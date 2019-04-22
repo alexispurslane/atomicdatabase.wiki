@@ -97,7 +97,14 @@ Putting it all together, we can construct something like this:
    (unify (O) ("old")))
 ```
 
-This example takes whatever entity `P` is set to, and sets O and X to the requisite values. Note **at this time** that if you put this in the query box without specifying `P`, it will only show you the value of `P` that satisfies that first form. This is something I need to fix, but is acceptable behavior for the moment, since it still does most of what you expect in basic functionality.
+This example takes whatever entity `P` is set to, and sets O and X to the requisite values. Note **at this time** that if you put this in the query box without specifying `P`, it will only show you the value of `P` that satisfies that first form. Note that if it is written with the `(P age X)` *outside* of the `cond` statement, it is able to detect and perform backtracking correctly:
+
+```lisp
+(P age X)
+(? (& (<= X 55) (unify (O) ("youngish")))
+   (& (<= X 70) (unify (O) ("pretty old")))
+   (unify (O) ("old")))
+```
 
 ## Rules
 
