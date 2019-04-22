@@ -56,14 +56,15 @@ And so on. It's not particularly powerful at the moment since SEL lacks lists, b
 ## Numbers
 At the moment, all numbers are interpreted as floating point numbers unless specifically input as integers from the GUI. All numbers inside SEL are considered the floating point.
 
-Expressions can be carried out on numbers (and variables with a number value) in SEL using the `expr` syntax:
+Expressions can be carried out on numbers (and variables with a number value) in SEL using the `{ ... }` syntax:
 
 ```
-(unify (1 O 3) (expr 4 / 2 expr)) #--> sets O to 2.0
-(unify (F) (expr O * 2 expr)) #--> sets F to 4.0
+(unify (1 O 3) ({ 4 / 2 })) #--> sets O to 2.0
+(unify (F) ({ O * 2 })) #--> sets F to 4.0
 ```
 
-Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `expr` syntax. Note that putting `print("foo")` and such things inside an `expr` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
+Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `{ ... }` syntax. Note that putting `print("foo")` and such things inside an `expr` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
+**Also note: spaces must follow the opening bracket and precede the closing bracket. Otherwise, they are counted as part of the symbols they are adjacent to. This will be fixed in the future.**
 
 ## Comparisons
 
