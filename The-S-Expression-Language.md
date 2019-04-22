@@ -29,7 +29,7 @@ Just like the natural language query system has conjugations, so does SEL. It ha
 |Name|Syntax Format|Behavior|
 |---|---|---|
 |And|`(& ...)`|Evaluates the forms inside it (any number of them) sequentially. Carries over bindings made from one form to the next, and treats solving them as a unit (ie. it backtracks to solve all the constraints in the and conjugation, not just each constrains individually.|
-|Or|`(| ...)`|Evaluates the forms inside it (any number of them) in parallel (not actually at the same time, yet, but in theory). Bindings made in each form do not carry over to the next one, and they are each solved individually, with all valid answers from any of the form's output.|
+|Or|`(\| ...)`|Evaluates the forms inside it (any number of them) in parallel (not actually at the same time, yet, but in theory). Bindings made in each form do not carry over to the next one, and they are each solved individually, with all valid answers from any of the form's output.|
 |Cond|`(? ...)`|Tries to solve each form individually, like `Or`, but stops at the first successful value each time. If you keep clicking next, it will still not go to the next branch afterward.[<sup>1</sup>](#1) Essentially works like a chain of `if's or Lisp's `cond`.|
 
 ## Bare Unification
