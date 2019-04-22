@@ -34,21 +34,21 @@ Just like the natural language query system has conjugations, so does SEL. It ha
 
 ## Bare Unification
 
-To allow for assigning arbitrary values to variables and doing rudimentary pattern matching, SEL has exposed the internal `unify` function as `unify` in code. Some examples:
+To allow for assigning arbitrary values to variables and doing rudimentary pattern matching, SEL has exposed the internal `=` function as `unify` in code. Some examples:
 
 To set `O` to one:
 ```
-(unify (O) (1))
+(= (O) (1))
 ```
 
 Does the same thing as above, but confirms that the values around it are the same:
 ```
-(unify (1 2 3) (O 2 3))
+(= (1 2 3) (O 2 3))
 ```
 
 Use a string:
 ```
-(unify (O) ("string stuff!"))
+(= (O) ("string stuff!"))
 ```
 
 And so on. It's not particularly powerful at the moment since SEL lacks lists, but it's useful for assignment.
