@@ -47,20 +47,20 @@ To allow for assigning arbitrary values to variables and doing rudimentary patte
 
 To set `O` to one:
 ```
-(= (O) (1))
+(= O 1)
 ```
 
-Does the same thing as above, but confirms that the values around it are the same:
+Does the same thing as above, but confirms that the values around it are the same (note that this operates on lists!):
 ```
-(= (1 2 3) (O 2 3))
+(= [1 2 A "b"] [1 2 "a" "b"])
 ```
 
 Use a string:
 ```
-(= (O) ("string stuff!"))
+(= Str "this is a string")
 ```
 
-And so on. It's not particularly powerful at the moment since SEL lacks lists, but it's useful for assignment.
+And so on. It's not particularly powerful at the moment since SEL lacks a way to destructure lists (which would allow iteration) but it's useful for unpacking and assignment currently.
 
 ## Numbers
 At the moment, all numbers are interpreted as floating point numbers unless specifically input as integers from the GUI. All numbers inside SEL are considered the floating point.
@@ -68,11 +68,11 @@ At the moment, all numbers are interpreted as floating point numbers unless spec
 Expressions can be carried out on numbers (and variables with a number value) in SEL using the `{ ... }` syntax:
 
 ```
-(unify (1 O 3) ({ 4 / 2 })) #--> sets O to 2.0
-(unify (F) ({ O * 2 })) #--> sets F to 4.0
+(= O { 4 / 2 }) #--> sets O to 2.0
+(= F { O * 2 }) #--> sets F to 4.0
 ```
 
-Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `{ ... }` syntax. Note that putting `print("foo")` and such things inside an `expr` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
+Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `{ ... }` syntax. Note that putting `print("foo")` and such things inside an `{ ... }` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
 **Also note: spaces must follow the opening bracket and precede the closing bracket. Otherwise, they are counted as part of the symbols they are adjacent to. This will be fixed in the future.**
 
 ## Comparisons
