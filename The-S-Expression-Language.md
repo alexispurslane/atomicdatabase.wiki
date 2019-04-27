@@ -121,4 +121,34 @@ This example takes whatever entity `P` is set to, and sets O and X to the requis
 
 Rules are defined in the "Rules Editor", which you can show from the `Window` menu of Atomic Database. There, you can click the new button to create a new rule, which you can name (the name will be automatically fixed of common mistakes). Each rule is a dropdown item, so if you click on it, it will toggle visibility of the rule's internals. There are 3 sections here. The first allows you to add or remove arguments and select the language you wish to write rules with. The second contains the textbox for your code in that rule, and a button labeled "Save Code". This button evaluates the text in the textbox, parsing it and turning it into an AST which is then stored to the database. **Your rules will not be valuable or accessible (or won't be updated if you are modifying a rule) until you click the "Save Code" button.**
 
+Rules can call themselves, and operate using lexical scope. In the future, database-wide constants will be made available as variables with the `*` prefix so that rules can have context beyond what arguments are passed in and what they output.
+
+## Lists
+
+Lists are represented as space-delimited values in between square brackets (`[ ... ]`). Some examples of lists are:
+
+```
+[1 2 3]
+[1 "a" "b"]
+["a" "b" "c"]
+[A "b" "c"]
+```
+
+Note that if variables are referenced inside a list, they are evaluated to their corresponding value when the list is evaluated, not when it is used. Furthermore, undefined variables are treated as symbols, just like regular lowercase symbols, instead of being an instant non-match, allowing for lists like:
+
+```
+[This is a list!]
+```
+
+### List Destructuring
+
+Under construction.
+
+## Immediate Functions
+
+Under construction.
+
+<hr/>
+#### Footnotes
+
 <a class="anchor" id="1">If you want to enable backtracking with `cond`, so that clicking next will give further values, try placing the variables you want to backtrack on *outside* of the branches. For instance, if I'm testing on the age of a person, if I put the binding of the person's age to a variable (say, `X`) *inside* a `cond` branch, it will only backtrack for the person *inside* that branch. If you put it outside, it will backtrack on the person *first* and then evaluate the `cond`.</a>
