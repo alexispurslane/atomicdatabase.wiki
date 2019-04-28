@@ -148,7 +148,10 @@ Under construction.
 
 Under construction.
 
+## Constants
+
+Under construction.
+
 <hr/>
-#### Footnotes
 
 <a class="anchor" id="1">If you want to enable backtracking with `cond`, so that clicking next will give further values, try placing the variables you want to backtrack on *outside* of the branches. For instance, if I'm testing on the age of a person, if I put the binding of the person's age to a variable (say, `X`) *inside* a `cond` branch, it will only backtrack for the person *inside* that branch. If you put it outside, it will backtrack on the person *first* and then evaluate the `cond`.</a>
