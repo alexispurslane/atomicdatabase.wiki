@@ -43,7 +43,22 @@ Just like the natural language query system has conjugations, so does SEL. It ha
 
 ## Bare Unification
 
-To allow for assigning arbitrary values to variables and doing rudimentary pattern matching, SEL has exposed the internal `=` function as `unify` in code. Some examples:
+To allow for assigning arbitrary values to variables and doing rudimentary pattern matching, SEL has exposed the internal `=` function as `unify` in code. Before I cover how to actually use `=`, first I have to cover what variables look like, since variables feature prominantly in unification (see above).
+
+### Variables
+
+Variables in SEL are symbols that:
+* are not surrounded in quotes
+* do not have spaces (are space delimited)
+* begin with a capital letter or a symbol
+
+These variables are the same "variables" mentioned in the definition of unification at the beginning of this document.
+
+Variables that begin with a `*` are reserved as database-wide constants (this will be covered later) and `...` and `@` are reserved for list destructuring patterns (also covered later).
+
+### Unification Syntax
+
+The bare unification syntax is very simple but fairly powerful. Do note that it is in the conjugation form instead of the database lookup and rule calling form. This is actually something I intend to fix later, as unification is a holdout from an alternate design path. Some examples of bare unification syntax are:
 
 To set `O` to one:
 ```
@@ -63,6 +78,7 @@ Use a string:
 And so on. It's not particularly powerful at the moment since SEL lacks a way to destructure lists (which would allow iteration) but it's useful for unpacking and assignment currently.
 
 ## Numbers
+
 At the moment, all numbers are interpreted as floating point numbers unless specifically input as integers from the GUI. All numbers inside SEL are considered the floating point.
 
 Expressions can be carried out on numbers (and variables with a number value) in SEL using the `{ ... }` syntax:
@@ -73,7 +89,6 @@ Expressions can be carried out on numbers (and variables with a number value) in
 ```
 
 Note that this is a specially sandboxed version of Python's `eval` command behind the scenes, which only allows arithmetic expressions, but any valid arithmetic expression in Python is valid in SEL `{ ... }` syntax. Note that putting `print("foo")` and such things inside an `{ ... }` block *will not work*. An `expr` block is capable of using variables from SEL. You can have multiple `expr` "blocks" in a single line, or even a single form if you want to.
-**Also note: spaces must follow the opening bracket and precede the closing bracket. Otherwise, they are counted as part of the symbols they are adjacent to. This will be fixed in the future.**
 
 ## Comparisons
 
@@ -140,9 +155,57 @@ Note that if variables are referenced inside a list, they are evaluated to their
 [This is a list!]
 ```
 
+Also note that lists can contain expressions, like so:
+
+```
+[{1 + 1} {2 * 2} {3 - 3}]
+```
+
 ### List Destructuring
 
-Under construction.
+Currently, SEL supports two different kinds of list destructuring, plus the regular method of unification. In SEL, if a list is unified with another list, the unification iterates over both lists and unifies their elements. Only if all unifications are successful is the unification of both lists successful. If it is successful, the relevant bindings are returned. This is demonstrated in earlier sections.
+
+The important thing to note, and what this section is about, is when a list contains the symbols `...` or `@`. If one of the lists (but not both) contains these symbols, that list is treated as a destructuring pattern. A destructuring pattern *behaves* like a unification, in that it binds variables, unifies values, unifies values with the values of variables, only returns bindings if all unifications in the expression are succesful. However, instead of performing an elementwise unification scheme, it does something a little different.
+
+#### The `@` Descriptor
+
+The `@` symbol's syntax looks like this:
+
+```
+(= [List @ ...pats...] ["a" "b" "c"])
+```
+
+Essentially, `@` denotes, and belongs to, a list destructuring pattern. It must be preceded by the name of a variable to bind the *entirity of the list the pattern is being matched to*. It is then succeeded by the rest of the pattern it is inside, be it a regular unification list pattern (like in the Bare Unification section) with variables and values, or other types of destructuring descriptors. **Note that there can only be one `@` descriptor in a given pattern!**
+
+Here's an example:
+
+```
+(= [List @ A B C] ["a" "b" "c"])
+```
+
+In this example, the variable `A` is bound to `"a"`, and so on, but the variable `List` is bound to `["a" "b" "c"]`.
+
+#### The `...` Descriptor
+
+The `...` descriptor can be used at the end of a list destructuring pattern, *following any unification list patterns and `@` descriptors*, and expects to be followed by a variable name to bind the rest of the list to. Essentially, if there are any list elements left, the variable following the `...` will be bound to them. To elaborate, here is what it would look like:
+
+```
+(= [A B ... T] ["a" "b" "c" "d"])
+```
+
+In this example, `A` is bound to `"a"`, and `B` is bound to `"b"`, but `T` is bound to a list of the leftovers of the list, namely `["c" "d"]`. This also works, of course:
+
+```
+(= [A "b" ... T] ["a" "b" "c" "d"])
+```
+
+Note that all descriptors can be combined together, as long as they are given what they expect. So this:
+
+```
+(= [List @ A B ... T] ["a" "b" "c" "d"])
+```
+
+works as expected.
 
 ## Immediate Functions
 
@@ -150,7 +213,7 @@ Under construction.
 
 ## Constants
 
-Under construction.
+Constants, as mentioned at the start, are referenced as variables beginning with a `*`. So for instance, `*foo` is a database-wide constant. Constants, unlike variables, are accessable from *everywhere* inside SEL, the NL engine, and rules. These are useful for things that everything needs to know about that don't fit neatly into the database, such as, for instance, the value of `pi`. Constants are set in a special graphical window, the `Const View`, and can only be *accessed* from inside any code.
 
 <hr/>
 
